@@ -1,11 +1,11 @@
 import express, { Router } from "express";
-// import {
+import {
 //     getAllResources,
-//     getResource,
-//     createResource,
+    getResource,
+    createResource,
 //     updateResource,
 //     deleteResource
-// } from "../controllers/resourceController";
+} from "../controllers/resourceController";
 
 const router: Router = express.Router();
 

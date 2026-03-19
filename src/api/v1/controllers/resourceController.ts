@@ -21,25 +21,30 @@ export const getResource = (req: Request, res: Response, next: NextFunction) => 
     const resource: number = Number(req.params.id);
     const result = getResourceService(resource);
 
-    if (!result) {
-        return next(new ServiceError("Resource application not found", "RESOURCE_NOT_FOUND", HTTP_STATUS.NOT_FOUND));
+    if (result === undefined) {
+        res.status(HTTP_STATUS.NOT_FOUND).json({ error: `Resource not found` });
     }
 
     res.status(HTTP_STATUS.OK).json({ message: result });
 };
 
 export const createResource = (req: Request, res: Response) => {
-    const { applicant, amount, status } = req.body;
-    const newAmount = Number(amount);
+    const { title, type, url, description } = req.body;
 
-    if (!applicant) {
-        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: applicant" });
+    if (!title) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: title" });
     }
-    if (!newAmount) {
-        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: amount" });
+    if (!type) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: type" });
+    }
+    if (!url) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: url" });
+    }
+    if (!description) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: description" });
     }
 
-    const result = createResourceService(applicant, newAmount, status)
+    const result = createResourceService(title, type, url, description)
     res.status(HTTP_STATUS.CREATED).json({ message: "Resource application created", data: result });
 };
 
