@@ -1,0 +1,25 @@
+{
+  "name": "comp-3018-coding-challenge-5",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "ts-node src/server.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Krblz/COMP-3018-Coding-Challenge-5.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Krblz/COMP-3018-Coding-Challenge-5/issues"
+  },
+  "homepage": "https://github.com/Krblz/COMP-3018-Coding-Challenge-5#readme"
+}
