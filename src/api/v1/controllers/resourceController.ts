@@ -5,9 +5,8 @@ import {
     createResourceService, 
     // updateResourceService, 
     // deleteResourceService 
-} from "../services/resourceService";
+} from "../services/resourceServices";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
-import { ServiceError } from "../errors/errors";
 
 // export const getAllResources = (req: Request, res: Response) => {
 //     const resources = getAllResourcesService();

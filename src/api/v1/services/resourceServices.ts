@@ -1,83 +1,110 @@
-import { Request, Response, NextFunction } from "express";
-import { 
-    // getAllLoansService, 
-    getLoanService, 
-    createLoanService, 
-    // updateLoanService, 
-    // deleteLoanService 
-} from "../services/loanService";
-import { HTTP_STATUS } from "../../../constants/httpConstants";
-import { ServiceError } from "../errors/errors";
+/**
+ * Resource Properties Interface
+ */
+export interface Resources {
+    id: number;
+    title: string;
+    type: string;
+    url: string;
+    description: string;
+    createdAt: string;
+}
 
-// export const getAllLoans = (req: Request, res: Response) => {
-//     const loans = getAllLoansService();
-//     res.status(HTTP_STATUS.OK).json({ 
-//         message: "Loan applications retrieved", 
-//         count: loans.length,
-//         data: loans 
-//     });
+/**
+ * Resource List
+ */
+export const resourceList: Resources[] = [
+    {
+        "id": 1,
+        "title": "Express.js Guide",
+        "type": "documentation",
+        "url": "https://expressjs.com/en/guide",
+        "description": "Official Express.js documentation",
+        "createdAt": "2026-03-19T14:32:17.845Z"
+    },
+    {
+        "id": 2,
+        "title": "TypeScript Basics",
+        "type": "video",
+        "url": "https://example.com/ts-basics",
+        "description": "Introduction to TypeScript",
+        "createdAt": "2026-03-19T14:32:17.845Z"
+    },
+    {
+        "id": 3,
+        "title": "REST API Design",
+        "type": "article",
+        "url": "https://example.com/rest-design",
+        "description": "Best practices for REST API design",
+        "createdAt": "2026-03-19T14:32:17.845Z"
+    },
+    {
+        "id": 4,
+        "title": "Jest Testing Tutorial",
+        "type": "tutorial",
+        "url": "https://example.com/jest-tutorial",
+        "description": "Complete guide to testing with Jest",
+        "createdAt": "2026-03-19T14:32:17.845Z"
+    }
+]
+
+
+// export const getAllResourcesService = (): Resources[] => {
+//     return resourceList;
 // };
 
-export const getLoan = (req: Request, res: Response, next: NextFunction) => {
-    const loan: number = Number(req.params.id);
-    const result = getLoanService(loan);
-
-    if (!result) {
-        return next(new ServiceError("Loan application not found", "LOAN_NOT_FOUND", HTTP_STATUS.NOT_FOUND));
-    }
-
-    res.status(HTTP_STATUS.OK).json({ message: result });
+export const getResourceService = (id: number): Resources | null => {
+    return resourceList.find(resource => resource.id === id) || null;
 };
 
-export const createLoan = (req: Request, res: Response) => {
-    const { applicant, amount, status } = req.body;
-    const newAmount = Number(amount);
+export const createResourceService = (
+        title: string,
+        type: string,
+        url: string,
+        description: string
+    ): Resources => {
+    let id = resourceList.length + 1;
 
-    if (!applicant) {
-        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: applicant" });
-    }
-    if (!newAmount) {
-        return res.status(HTTP_STATUS.BAD_REQUEST).json({ error: "Missing required: amount" });
-    }
+    let createdAt = new Date().toISOString();
 
-    const result = createLoanService(applicant, newAmount, status)
-    res.status(HTTP_STATUS.CREATED).json({ message: "Loan application created", data: result });
+    const newResource: Resources = {
+        id: id,
+        title: title,
+        type: type,        
+        url: url,
+        description: description,
+        createdAt: createdAt
+    }
+    resourceList.push(newResource)
+    return newResource;
 };
 
-// export const updateLoan = (req: Request, res: Response) => {
-//     const id = Number(req.params.id);
-//     const { applicant, amount, status } = req.body;
-//     const newAmount = amount !== undefined ? Number(amount) : undefined;
+// export const updateResourceService = (
+//         id: number,
+//         applicant: string,
+//         amount?: number,
+//         status?: string
+//     ): Resources | undefined => {
+//     let resource = resourceList.find(x => x.id === id);
 
-//     const result = updateLoanService(id, applicant, newAmount, status);
-
-//     if (result === undefined) {
-//         res.status(HTTP_STATUS.NOT_FOUND).json({ error: `Loan not found` });
-//         return;
+//     if (!resource) {
+//         return undefined;
 //     }
 
-//     res.status(HTTP_STATUS.OK).json({ message: result });
+//     if (applicant !== undefined) resource.applicant = applicant;
+//     if (amount !== undefined) resource.amount = amount;
+//     if (status !== undefined) resource.status = status;
+    
+//     return resource;
 // };
 
-// export const deleteLoan = (req: Request, res: Response, next: NextFunction) => {
-//     const id = Number(req.params.id);
+// export const deleteResourceService = (id: number): boolean => {
+//     let resourceToDelete = resourceList.findIndex(x => x.id === id);
 
-//     if (!isValidId(id)) {
-//         return next(new ServiceError("Id must be numerical", "INVALID_ID", HTTP_STATUS.BAD_REQUEST));
-//     }
-
-//     const result = deleteLoanService(id);
-
-//     if (result) {
-//         res.status(HTTP_STATUS.OK).json({ success: true, message: "Loan deleted" });
-//     } else {
-//         next(new ServiceError("Loan application not found", "LOAN_NOT_FOUND", HTTP_STATUS.NOT_FOUND));
-//     }
-// };
-
-// function isValidId(id: number): boolean {
-//     if (Number.isNaN(id)) {
+//     if (resourceToDelete === -1) {
 //         return false;
 //     }
+
+//     resourceList.splice(resourceToDelete, 1)
 //     return true;
 // }
