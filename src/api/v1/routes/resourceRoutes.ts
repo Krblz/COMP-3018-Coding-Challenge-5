@@ -15,25 +15,43 @@ const router: Router = express.Router();
  * @openapi
  * /resources/{id}:
  *   get:
- *     summary: Retrieve a resource using a specific Id
+ *     summary: Retrieve a resource using a specific ID
  *     tags: [Resources]
  *     parameters:
- *       - name: limit
- *         in: query
- *         required: false
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         description: Unique ID of the resource to retrieve
  *         schema:
- *           type: integer
- *           minimum: 1
- *           maximum: 100
- *           default: 1
- *         description: A specific resource by Id
+ *           type: string
+ *           example: "1"
  *     responses:
  *       '200':
  *         description: Successfully retrieved resource
  *         content:
  *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Resource'
  *       '404':
  *         description: Resource not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Resource not found"
+ *       '400':
+ *         description: Invalid ID format
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: "Invalid resource ID"
  */
 router.get("/resources/:id", getResource);
 
