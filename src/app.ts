@@ -2,7 +2,6 @@ import express, { Express } from "express";
 import setupSwagger from "./config/swagger";
 import dotenv from "dotenv";
 import { getHelmetConfig } from "./config/helmetConfig";
-import helmet from "helmet";
 import cors from "cors";
 
 dotenv.config();
@@ -14,7 +13,6 @@ const app: Express = express();
 
 // Define a route
 app.use(getHelmetConfig());
-app.use(helmet());
 app.use(cors());
 app.use("/api/v1", resourceRoutes);
 
