@@ -7,6 +7,7 @@
     "test": "test"
   },
   "scripts": {
+    "generate-docs": "ts-node src/scripts/generate-openapi.ts && npx @redocly/cli build-docs openapi.json --output docs/index.html",
     "start": "ts-node src/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -28,5 +29,9 @@
     "helmet": "^8.1.0",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.24.0",
+    "@types/swagger-jsdoc": "^6.0.4"
   }
 }
