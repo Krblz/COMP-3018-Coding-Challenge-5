@@ -25,15 +25,13 @@ const router: Router = express.Router();
  *           type: integer
  *           minimum: 1
  *           maximum: 100
- *           default: 10
+ *           default: 1
  *         description: A specific resource by Id
  *     responses:
  *       '200':
  *         description: Successfully retrieved resource
  *         content:
  *           application/json:
- *             schema:
- *               $ref: '#/components/validations/Resource'
  *       '404':
  *         description: Resource not found
  */

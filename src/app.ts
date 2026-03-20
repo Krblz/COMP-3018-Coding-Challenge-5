@@ -1,5 +1,5 @@
 import express, { Express } from "express";
-import setupSwagger from "../config/swagger";
+import setupSwagger from "./config/swagger";
 import dotenv from "dotenv";
 import { getHelmetConfig } from "./config/helmetConfig";
 import helmet from "helmet";
